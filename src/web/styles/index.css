@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+/* Theme: follows the system unless the user picked one (html[data-theme], set by /theme-init.js). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --paper: #fafaf7;
+  --surface: #f1f0eb;
+  --ink: #161615;
+  --muted: #6b6a66;
+  --line: #e6e4de;
+  --line-strong: #cfccc4;
+  --accent: #2e6a4f;
+  --accent-hover: #285d45;
+  --on-accent: #fafaf7;
+  --danger: #a33a2b;
+  --danger-surface: #f8ebe8;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111110;
+  --surface: #1b1b19;
+  --ink: #f1f0eb;
+  --muted: #a3a29c;
+  --line: #2a2a28;
+  --line-strong: #3d3d3a;
+  --accent: #6fbf97;
+  --accent-hover: #82cba6;
+  --on-accent: #111110;
+  --danger: #f08a7a;
+  --danger-surface: #2a1a17;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #111110;
+    --surface: #1b1b19;
+    --ink: #f1f0eb;
+    --muted: #a3a29c;
+    --line: #2a2a28;
+    --line-strong: #3d3d3a;
+    --accent: #6fbf97;
+    --accent-hover: #82cba6;
+    --on-accent: #111110;
+    --danger: #f08a7a;
+    --danger-surface: #2a1a17;
+  }
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+  --radius-control: 10px;
+  --radius-media: 14px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  /* Everything is sized in rem, so the root size scales the whole UI: 17 px on phones, 18 px wider. */
+  html {
+    font-size: 106.25%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Micro-interactions only. Buttons step on hover and press on click; the card enters once.
+   The image itself never moves on hover. */
+@layer components {
+  .step {
+    transition:
+      transform 160ms var(--ease-out-soft),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+  .step:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .step:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 60ms;
+  }
+
+  .enter {
+    animation: enter 420ms var(--ease-out-soft) both;
+  }
+
+  .skeleton {
+    background: var(--surface);
+    animation: pulse-soft 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every animation. */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every animation. */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every animation. */
+    transition-duration: 0.01ms !important;
+  }
+  .step:hover:not(:disabled),
+  .step:active:not(:disabled) {
+    transform: none;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
