@@ -12,6 +12,7 @@ Paste a Pinterest pin link and save the image exactly as it was uploaded, as a l
 [![pnpm](https://img.shields.io/badge/pnpm-only-F69220?logo=pnpm&logoColor=white)](https://pnpm.io)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![React](https://img.shields.io/badge/React-UI-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2E6A4F)](LICENSE)
 <br>
 [![100% local](https://img.shields.io/badge/runs-100%25%20local-2E6A4F)](#privacy-and-security)
 [![No telemetry](https://img.shields.io/badge/telemetry-none-2E6A4F)](#privacy-and-security)
@@ -120,6 +121,10 @@ Built with Node.js (native TypeScript), Hono, sharp, zod, React, Vite, Tailwind 
 
 PintDown is not affiliated with Pinterest. Save only images you have the right to use and credit
 the people who made them.
+
+## License
+
+[MIT](LICENSE) © jotadev27
 
 <div align="center">
 
