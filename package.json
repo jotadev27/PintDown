@@ -1,0 +1,49 @@
+{
+  "name": "pintdown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only tool that saves Pinterest pin images at their original size as PNG.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node scripts/dev.mjs api",
+    "dev:web": "vite",
+    "build": "tsc -p tsconfig.web.json && vite build",
+    "start": "node src/server/main.ts",
+    "icons": "node scripts/build-icons.mjs",
+    "check": "biome check . && tsc -p tsconfig.server.json && tsc -p tsconfig.web.json",
+    "format": "biome check --write .",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "audit:deps": "pnpm audit --prod",
+    "audit:local": "node scripts/audit-local.mjs",
+    "audit:all": "pnpm check && pnpm test && pnpm audit:deps && pnpm audit:local"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "5.3.0",
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.22",
+    "lucide-react": "1.81.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
